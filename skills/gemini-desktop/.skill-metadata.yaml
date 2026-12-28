@@ -1,0 +1,37 @@
+examples:
+  - id: check-bridge
+    title: {zh: 检查连接, en: Check connectivity}
+    description: {zh: 检查辅助功能和本地预算，不发消息, en: Check accessibility and local limits without sending a prompt}
+    prompt:
+      zh: 检查 Gemini 桌面端的连接、辅助功能权限和本地调用预算，不发送测试消息。
+      en: Check Gemini Desktop connectivity, Accessibility and the local budget without sending any messages.
+  - id: verify-data
+    title: {zh: 复核实验数据, en: Verify experiment data}
+    description: {zh: 让 Gemini 独立计算后与本地结果对照, en: Compare a Gemini calculation with an independent calculation}
+    prompt:
+      zh: |-
+        用 Gemini App 独立复核以下允许外发的脱敏数据：{{数据及统计口径}}。要求返回裸 JSON，再由你独立复算并指出差异。
+      en: |-
+        Use Gemini Desktop to review this approved anonymized sample: {{data and metrics}}. Request bare JSON and verify it independently.
+  - id: review-plan
+    title: {zh: 交叉审查方案, en: Cross-check a proposal}
+    description: {zh: 根据明确授权的文本审查假设与证据, en: Check assumptions and evidence using approved text}
+    prompt:
+      zh: |-
+        请 Gemini 桌面端评审以下公开方案：{{方案正文}}。检查假设、反例和缺失的对照实验，由你判断哪些建议值得采纳。
+      en: |-
+        Ask Gemini Desktop to review this public proposal: {{proposal}}. Identify assumptions, counterexamples and missing controls, then assess the suggestions independently.
+  - id: follow-up
+    title: {zh: 继续原对话, en: Continue a conversation}
+    description: {zh: 在已完成的原任务里追问一次, en: Make one follow-up in the same completed task}
+    prompt:
+      zh: |-
+        请在 Gemini App 的任务 {{任务ID}} 里追问一次：{{追问内容}}。沿用原会话，无法定位就停止。
+      en: |-
+        Ask once in Gemini Desktop task {{task ID}}: {{question}}. Stop if the original conversation cannot be located.
+  - id: recover-result
+    title: {zh: 回读结果, en: Recover an answer}
+    description: {zh: 不重发请求，确认状态并读取最近回复, en: Check the last reply without resubmitting}
+    prompt:
+      zh: 仅查询 Gemini 桌面端任务 {{任务ID}} 的状态并回读最新回答，不重发。
+      en: Check Gemini Desktop task {{task ID}} and retrieve the latest response without sending anything.

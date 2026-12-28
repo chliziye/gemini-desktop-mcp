@@ -1,0 +1,49 @@
+examples:
+  - id: check-quota
+    title:
+      zh: 只查额度
+      en: Check quota only
+    description:
+      zh: 查看各组剩余额度、积分及可用模型，不发起推理。
+      en: Show remaining quotas, credits and available models without inference.
+    prompt:
+      zh: |-
+        查询 Antigravity 各组的 5 小时和每周剩余额度、积分余额与可用模型。不要执行推理。
+      en: |-
+        Check Antigravity's five-hour and weekly quotas, credit balance and available models. Do not run inference.
+  - id: delegate-task
+    title:
+      zh: 交给 Antigravity 执行
+      en: Delegate to Antigravity CLI
+    description:
+      zh: 通过本机 Antigravity CLI 做一次文本任务，由千问办公核验结果，不控制 Gemini 桌面端。
+      en: Run one text task via Antigravity CLI and verify the answer in QwenWork without controlling Gemini Desktop.
+    prompt:
+      zh: |-
+        /agy 请让 Antigravity 完成以下任务：{{允许外发的任务和材料}}。先核验订阅通道，再执行一次。请独立检查结果，说明额度变化。
+      en: |-
+        /agy Delegate this to Antigravity CLI once: {{task and text approved for sharing}}. Verify subscription routing first, then check the result and report quota changes.
+  - id: experiment-review
+    title:
+      zh: 让 Antigravity 复核实验
+      en: Verify experimental results with Antigravity
+    description:
+      zh: 用合成数据演示一次委派和本地复算，区分绝对差与相对提升。
+      en: Compare absolute and relative changes on synthetic data and check the arithmetic locally.
+    prompt:
+      zh: |-
+        /agy 将合成数据 A=[3,5,7]、B=[4,6,8] 交给 Antigravity，计算各组均值、绝对差与相对 A 的提升率。请在本地复算并指出结论的局限。
+      en: |-
+        /agy Ask Antigravity to compare the means of synthetic samples A=[3,5,7] and B=[4,6,8]. Calculate the absolute difference and relative change from A. Verify locally and state limitations.
+  - id: compare-models
+    title:
+      zh: 双模型复核
+      en: Compare two models
+    description:
+      zh: 依次调用两种模型，各自检查计费并汇报差值。
+      en: Check billing and report changes separately for two sequential runs.
+    prompt:
+      zh: |-
+        通过 Antigravity 让 Gemini Carbon 和 Claude Opus 分别评估一次以下公开方案：{{公开方案}}。请核对分歧，并分别报告额度变化。
+      en: |-
+        Use Antigravity to ask Gemini Carbon and Claude Opus to review this public proposal once each: {{public proposal}}. Check disagreements and report each quota change.
